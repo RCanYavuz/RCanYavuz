@@ -59,7 +59,7 @@ def _otag(s, t, p):
         p.rect(0, y, IW, 1, ("#141a3c", "#1d2654", "#2f3566", "#4a3f66")[min(3, y // 16)])
     for x, y in ((5, 6), (14, 14), (46, 5), (54, 18), (38, 9), (9, 27)):
         p.dot(x, y, "#fff3c4")
-    p.oval(49, 11, 4, 4, "#fff0b8").oval(51, 10, 3, 3, "#1d2654")
+    p.oval(13, 10, 4, 4, "#fff0b8").oval(15, 9, 3, 3, "#141a3c")
     p.rect(0, 62, IW, 16, "#3c5a3a").rect(0, 62, IW, 1, "#5f8250").rect(0, 70, IW, 1, "#33492f")
     cx = 30
     # felt walls with a red band and gold motifs
@@ -87,12 +87,24 @@ def _otag(s, t, p):
     tail = Px(9, 16).poly([(3, 0), (6, 0), (8, 9), (6, 15), (5, 10), (3, 14), (1, 8)], "#8a5a3c").rect(2, 0, 5, 2, "#e6b93d").outline(K)
     out = s.anim([(0, "transform:rotate(-7deg)"), (50, "transform:rotate(7deg)"), (100, "transform:rotate(-7deg)")],
                  2.8, tail.svg(0, 27), "ease-in-out", base="transform-origin:5px 28px")
-    bob = [(0, "transform:translateY(0)"), (50, "transform:translateY(-1px)"), (100, "transform:translateY(-1px)")]
-    out += s.anim(bob, .8, Px(22, 14).blit(S.hog()[0]).svg(1, 63))
-    out += s.anim(bob, .8, Px(26, 16).blit(S.coon()[0], flip=True).svg(33, 61), delay=.4)
-    a, b = S.jelly()
-    out += s.anim([(0, "transform:translateY(0)"), (50, "transform:translateY(-3px)"), (100, "transform:translateY(0)")], 2.4,
-                  s.cycle([(a.svg(40, 22), .4), (b.svg(40, 22), .4)]), "steps(4)")
+    # Kökbörü sits by the door and BÜRKÜT circles above the tent
+    g, d, l = "#8b93a7", "#5d6478", "#dfe3ee"
+    tail = Px(14, 9).poly([(0, 2), (7, 3), (13, 7), (12, 9), (4, 8), (0, 6)], g).rect(10, 7, 3, 1, l).outline(K)
+    out += s.anim([(0, "transform:translateY(0)"), (50, "transform:translateY(-2px)"), (100, "transform:translateY(0)")],
+                  1.4, tail.svg(24, 65), "steps(3)")
+    w = Px(30, 28)
+    w.oval(18, 20, 9, 6, g).oval(21, 19, 6, 4, d)
+    w.poly([(6, 12), (16, 12), (17, 24), (7, 24)], g).poly([(9, 16), (13, 16), (12, 23), (10, 23)], l)
+    w.rect(6, 23, 5, 3, l).rect(13, 23, 5, 3, l)
+    w.poly([(5, 1), (9, 6), (5, 8)], d).poly([(17, 1), (18, 8), (13, 6)], d)
+    w.poly([(6, 5), (16, 5), (19, 10), (16, 15), (11, 17), (6, 15), (3, 10)], g)
+    w.poly([(8, 11), (14, 11), (13, 16), (9, 16)], l).rect(10, 13, 3, 2, K)
+    w.rect(7, 9, 2, 2, "#ffd166").rect(14, 9, 2, 2, "#ffd166")
+    out += w.outline(K).svg(1, 50)
+    e0, e1 = S.flying(0), S.flying(1)
+    wings = s.cycle([(e0.svg(IW - e0.w - 1, 1), .5), (e1.svg(IW - e1.w - 1, 1), .5)])
+    out += s.anim([(0, "transform:translateY(0)"), (50, "transform:translateY(3px)"), (100, "transform:translateY(0)")],
+                  2.6, wings, "ease-in-out")
     return out
 
 
