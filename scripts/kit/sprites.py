@@ -350,7 +350,7 @@ def coon_sit():
 
 
 # --------------------------------------------------------------------------
-# Rıza training: hood up, blue headphones, red stripe. Side view, facing right.
+# Rıza training: hood up, blue headphones, black and white kit, blue and white gloves. Side view, facing right.
 # --------------------------------------------------------------------------
 HOOD_PAL = {**FACE_PAL, "h": "#22242f", "H": "#3d4256", "d": "#11131b", "u": "#2468e0", "U": "#7db2ff", "n": "#173f94"}
 HOOD = [
@@ -382,7 +382,7 @@ GLOVE_SIDE = [
     "....kkkkkkk...", "..kkrRRRRrrkk.", "kkwkrRRrrrrrrk", "kwwkrRrrrrrrrk", "kwtkrrrrrrrrrk", "kwwkrrrkkkrrdk",
     "kwtkrrkrrrkddk", "kkwkrrkrrrkdk.", "..kkdddkkkkk..", "....kkkk......",
 ]
-GLOVE_PAL = {"k": K, "r": "#e23b45", "R": "#ff8c86", "d": "#9c2430", "w": "#f1f1f4", "t": "#9aa2b4"}
+GLOVE_PAL = {"k": K, "r": "#2468e0", "R": "#7db2ff", "d": "#173f94", "w": "#f1f1f4", "t": "#9aa2b4"}
 
 POSES = {  # shoulder lean, head shift, near arm (elbow, glove), far arm (elbow, glove)
     "guard": (0, 0, (28, 48), (39, 39), (44, 46), (50, 33)),
@@ -408,8 +408,8 @@ def fighter(pose):
                 q.line(a - 1, b - w / 2 + 1.5, e - 1, f - w / 2 + 1.5, hi, 1.6)
         if stripe:
             (a, b), (e, f) = pts[0], pts[1]
-            q.line(a, b, e, f, "#e0394a", 3)
-            q.line(a - 2, b - 1, e - 2, f - 1, "#f1f1f4")
+            q.line(a, b, e, f, "#f1f1f4", 3)
+            q.line(a - 2, b - 1, e - 2, f - 1, "#8e97ad")
         out.blit(q.outline(K))
 
     def glove(x, y):
@@ -422,12 +422,12 @@ def fighter(pose):
     glove(fg[0], fg[1] + dy)
     limb([(hip[0] + 5, hip[1]), (42, 67), (42, 79)], 10, "#191b25", "#262a38")
     shoe = ["..kkkkk....", ".kddddwkkk.", "kdddddwwwwk", "kwwwwwwwwwk", "kkkkkkkkkkk"]
-    sp = {"k": K, "d": "#d63c47", "w": "#f1f1f4"}
+    sp = {"k": K, "d": "#181a22", "w": "#f1f1f4"}
     out.art(shoe, sp, 37, 80)
     # near (back) leg
     back = 17 + (2 if pose == "cross" else 0)
     limb([(hip[0] - 1, hip[1]), (24, 68), (back, 79)], 11, J, JL)
-    out.line(hip[0] - 2, hip[1] + 6, 22, 70, "#e0394a").line(22, 70, back - 1, 77, "#e0394a")
+    out.line(hip[0] - 2, hip[1] + 6, 22, 70, "#f1f1f4").line(22, 70, back - 1, 77, "#f1f1f4")
     out.art(shoe, sp, back - 6, 80)
     # torso
     q = Px(84, 86)
@@ -437,7 +437,7 @@ def fighter(pose):
     q.poly([(18 + a, 38 + dy), (22 + a, 33 + dy), (23 + a // 2, 54 + dy), (19 + a // 2, 56 + dy)], JL)
     q.line(39 + a, 34 + dy, 39 + a // 2, 56 + dy, "#8e97ad")
     q.rect(19 + a // 2, 55 + dy, 24, 3, JD).rect(19 + a // 2, 55 + dy, 24, 1, JH)
-    q.line(24 + a, 35 + dy, 38 + a, 35 + dy, "#e0394a", 2.4).line(24 + a, 33 + dy, 38 + a, 33 + dy, "#f1f1f4")
+    q.line(24 + a, 35 + dy, 38 + a, 35 + dy, "#f1f1f4", 2.4).line(24 + a, 33 + dy, 38 + a, 33 + dy, "#f1f1f4")
     out.blit(q.outline(K))
     out.art(HOOD, HOOD_PAL, 16 + hs, 9 + dy)
     # near arm
