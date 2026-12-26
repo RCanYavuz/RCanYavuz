@@ -350,7 +350,7 @@ def coon_sit():
 
 
 # --------------------------------------------------------------------------
-# Rıza training: hood up, blue headphones, black and white kit, blue and white gloves. Side view, facing right.
+# Rıza training: hood up, blue headphones, black, white and red top, black and white bottoms, blue and white gloves. Side view, facing right.
 # --------------------------------------------------------------------------
 HOOD_PAL = {**FACE_PAL, "h": "#22242f", "H": "#3d4256", "d": "#11131b", "u": "#2468e0", "U": "#7db2ff", "n": "#173f94"}
 HOOD = [
@@ -408,8 +408,8 @@ def fighter(pose):
                 q.line(a - 1, b - w / 2 + 1.5, e - 1, f - w / 2 + 1.5, hi, 1.6)
         if stripe:
             (a, b), (e, f) = pts[0], pts[1]
-            q.line(a, b, e, f, "#f1f1f4", 3)
-            q.line(a - 2, b - 1, e - 2, f - 1, "#8e97ad")
+            q.line(a, b, e, f, "#e0394a", 3)
+            q.line(a - 2, b - 1, e - 2, f - 1, "#f1f1f4")
         out.blit(q.outline(K))
 
     def glove(x, y):
@@ -437,7 +437,7 @@ def fighter(pose):
     q.poly([(18 + a, 38 + dy), (22 + a, 33 + dy), (23 + a // 2, 54 + dy), (19 + a // 2, 56 + dy)], JL)
     q.line(39 + a, 34 + dy, 39 + a // 2, 56 + dy, "#8e97ad")
     q.rect(19 + a // 2, 55 + dy, 24, 3, JD).rect(19 + a // 2, 55 + dy, 24, 1, JH)
-    q.line(24 + a, 35 + dy, 38 + a, 35 + dy, "#f1f1f4", 2.4).line(24 + a, 33 + dy, 38 + a, 33 + dy, "#f1f1f4")
+    q.line(24 + a, 35 + dy, 38 + a, 35 + dy, "#e0394a", 2.4).line(24 + a, 33 + dy, 38 + a, 33 + dy, "#f1f1f4")
     out.blit(q.outline(K))
     out.art(HOOD, HOOD_PAL, 16 + hs, 9 + dy)
     # near arm
