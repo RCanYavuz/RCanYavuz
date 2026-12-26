@@ -240,7 +240,7 @@ def _desk_back(s, t):
 def _riza(s):
     x, y = 146, 79
     body = S.torso().svg(x, y)
-    hx, hy = x + 10, y - 36
+    hx, hy = x + 11, y - 33
     head = S.head().svg(hx, hy)
     shut = S.head(True).svg(hx, hy)
     faces = s.cycle([(head, 3.6), (shut, .14), (head, 2.1), (shut, .14)])
