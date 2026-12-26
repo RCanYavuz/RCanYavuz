@@ -201,7 +201,7 @@ class Docs(unittest.TestCase):
                 ET.fromstring(social.build(c, "repo", c["tags"]))
 
     def test_private_projects_are_not_linked(self):
-        self.assertNotRegex(self.readme, r"(?i)github\.com/RCanYavuz/(solo|orkestra)")
+        self.assertNotRegex(self.readme, r"(?i)github\.com/RCanYavuz/(solo|orkestra|otag)")
         # Coursework cards stay off the page while their repos are private.
         for c in cards.CARDS:
             if c["id"] in ("campus-facility", "exam-gate"):

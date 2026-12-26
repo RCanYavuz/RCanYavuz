@@ -10,8 +10,8 @@ GAP = 3                         # clear strip above and below, so stacked cards 
 CARDS = [
     {"id": "solo-app", "title": "Solo App", "accent": "#8b6cff", "private": True, "tags": ["Flutter", "Dart"],
      "text": "Fitness RPG: real workouts become quests, XP and levels. In development."},
-    {"id": "orkestra", "title": "Orkestra", "accent": "#ffb03a", "private": True, "tags": ["Python", "AI agents"],
-     "text": "AI coding agents plan, write and review together. Its main goal: building BÜRKÜT."},
+    {"id": "otag", "title": "OTAĞ", "accent": "#ffb03a", "private": True, "tags": ["Python", "AI agents"],
+     "text": "Where my AI crew gathers to plan, build and review. Built to make BÜRKÜT."},
     {"id": "burkut", "title": "BÜRKÜT", "accent": "#e8a63a", "private": True, "tags": ["Voice", "AI"],
      "text": "My personal voice and AI assistant. In development."},
     {"id": "circuits", "title": "Circuits", "accent": "#ff5d6c", "private": False, "repo": False, "tags": ["Electronics", "Hardware"],
@@ -53,38 +53,46 @@ def _solo(s, t, p):
     return out
 
 
-def _orkestra(s, t, p):
-    p.rect(0, 0, IW, IH, "#2a1a12")
-    for x in (0, 50):   # curtains
-        for i in range(5):
-            p.rect(x + i * 2, 0, 1, 50, "#7a2230" if i % 2 else "#9c2d3d")
-    p.rect(0, 0, IW, 5, "#9c2d3d").rect(0, 5, IW, 1, "#e6b93d")
-    p.poly([(10, 6), (50, 6), (56, 58), (4, 58)], "#3b2517")
-    p.rect(0, 58, IW, 20, "#6d422f").rect(0, 58, IW, 1, "#c08152")
-    for y in (64, 71):
-        p.rect(0, y, IW, 1, "#59331f")
-    # task list on a music stand
-    p.box(21, 9, 18, 21, "#fdf6e3", K).rect(29, 30, 2, 12, "#59627c").rect(24, 41, 12, 2, "#59627c")
-    for i in range(4):
-        p.rect(27, 12 + i * 4, 9 - i % 2 * 3, 1, "#8a7a68")
-    out = ""
-    for i in range(4):
-        out += s.show(Px(3, 3).dot(0, 1, "#2f9e5b").dot(1, 2, "#2f9e5b").dot(2, 0, "#2f9e5b").dot(2, 1, "#2f9e5b").svg(23, 11 + i * 4), 8, [(12 + i * 18, 96)], still=(i < 2))
+def _otag(s, t, p):
+    """OTAĞ: the khan's great tent at night on the steppe, with its tuğ standard."""
+    for y in range(IH):
+        p.rect(0, y, IW, 1, ("#141a3c", "#1d2654", "#2f3566", "#4a3f66")[min(3, y // 16)])
+    for x, y in ((5, 6), (14, 14), (46, 5), (54, 18), (38, 9), (9, 27)):
+        p.dot(x, y, "#fff3c4")
+    p.oval(49, 11, 4, 4, "#fff0b8").oval(51, 10, 3, 3, "#1d2654")
+    p.rect(0, 62, IW, 16, "#3c5a3a").rect(0, 62, IW, 1, "#5f8250").rect(0, 70, IW, 1, "#33492f")
+    cx = 30
+    # felt walls with a red band and gold motifs
+    p.box(cx - 21, 45, 43, 21, "#eee3cc", K)
+    p.rect(cx - 20, 46, 41, 4, "#b02a37").rect(cx - 20, 50, 41, 1, "#e6b93d")
+    for x in range(cx - 19, cx + 20, 6):
+        p.dot(x + 1, 47, "#e6b93d").rect(x, 48, 3, 1, "#e6b93d")
+    for x in (cx - 14, cx + 14):
+        p.rect(x, 51, 1, 14, "#cdbb98")
+    # broad red roof, gold ribs and a scalloped eave
+    p.poly([(cx - 26, 45), (cx - 16, 36), (cx - 6, 29), (cx, 22), (cx + 7, 29), (cx + 17, 36), (cx + 27, 45)], "#b02a37")
+    for dx in (-17, -8, 8, 17):
+        p.line(cx, 23, cx + dx, 44, "#e6b93d")
+    p.rect(cx - 26, 44, 54, 2, "#e6b93d")
+    for x in range(cx - 25, cx + 27, 4):
+        p.rect(x, 46, 2, 1, "#e6b93d")
+    p.rect(cx - 1, 17, 3, 6, "#e6b93d").oval(cx + .5, 15, 2.5, 2.5, "#ffd873")
+    # open door with warm light
+    p.poly([(cx - 7, 66), (cx - 7, 55), (cx - 3, 51), (cx + 4, 51), (cx + 8, 55), (cx + 8, 66)], "#7a2230")
+    p.poly([(cx - 5, 66), (cx - 5, 56), (cx - 2, 53), (cx + 3, 53), (cx + 6, 56), (cx + 6, 66)], "#ffc86b")
+    p.poly([(cx - 5, 56), (cx - 2, 53), (cx - 3, 66), (cx - 5, 66)], "#b02a37")
+    p.poly([(cx + 6, 56), (cx + 3, 53), (cx + 4, 66), (cx + 6, 66)], "#b02a37")
+    # tuğ: a pole with a gold knob and a horse tail
+    p.rect(4, 26, 1, 40, "#a5744a").oval(4.5, 25, 2, 2, "#ffd873")
+    tail = Px(9, 16).poly([(3, 0), (6, 0), (8, 9), (6, 15), (5, 10), (3, 14), (1, 8)], "#8a5a3c").rect(2, 0, 5, 2, "#e6b93d").outline(K)
+    out = s.anim([(0, "transform:rotate(-7deg)"), (50, "transform:rotate(7deg)"), (100, "transform:rotate(-7deg)")],
+                 2.8, tail.svg(0, 27), "ease-in-out", base="transform-origin:5px 28px")
     bob = [(0, "transform:translateY(0)"), (50, "transform:translateY(-1px)"), (100, "transform:translateY(-1px)")]
-    out += s.anim(bob, .8, Px(22, 14).blit(S.hog()[0]).svg(1, 44))
-    out += s.anim(bob, .8, Px(26, 16).blit(S.coon()[0], flip=True).svg(33, 42), delay=.4)
+    out += s.anim(bob, .8, Px(22, 14).blit(S.hog()[0]).svg(1, 63))
+    out += s.anim(bob, .8, Px(26, 16).blit(S.coon()[0], flip=True).svg(33, 61), delay=.4)
     a, b = S.jelly()
     out += s.anim([(0, "transform:translateY(0)"), (50, "transform:translateY(-3px)"), (100, "transform:translateY(0)")], 2.4,
-                  s.cycle([(a.svg(41, 12), .4), (b.svg(41, 12), .4)]), "steps(4)")
-    # baton and conductor's sleeve, bottom centre
-    bt = Px(24, 24)
-    bt.line(8, 20, 13, 13, "#22242f", 7).line(12, 13, 14, 11, "#f1f1f4", 5).oval(15, 9, 3, 3, S.FACE_PAL["s"]).outline(K).line(16, 8, 22, 1, "#fff6dc")
-    out += s.anim([(0, "transform:rotate(-14deg)"), (25, "transform:rotate(10deg)"), (50, "transform:rotate(-4deg)"), (75, "transform:rotate(18deg)"), (100, "transform:rotate(-14deg)")],
-                  3.2, bt.svg(18, 55), "ease-in-out", base="transform-origin:26px 76px")
-    for i, c in enumerate(("#ffd166", "#5fd3ff", "#d9a8ff")):
-        n = Px(5, 7).rect(3, 0, 1, 6, c).rect(1, 5, 3, 2, c).dot(4, 1, c)
-        out += s.anim([(0, "transform:translate(0,0);opacity:0"), (15, "opacity:1"), (100, f"transform:translate({(-6, 4, 7)[i]}px,-16px);opacity:0")], 3.6,
-                      n.svg(10 + i * 18, 32), "steps(12)", i * 1.2, base="opacity:0")
+                  s.cycle([(a.svg(40, 22), .4), (b.svg(40, 22), .4)]), "steps(4)")
     return out
 
 
@@ -230,7 +238,7 @@ def _circuits(s, t, p):
     return out
 
 
-ART = {"burkut": _burkut, "circuits": _circuits, "solo-app": _solo, "orkestra": _orkestra, "futbol-vitrini": _futbol, "umay-hub": _umay, "campus-facility": _campus, "exam-gate": _exam}
+ART = {"burkut": _burkut, "circuits": _circuits, "solo-app": _solo, "otag": _otag, "futbol-vitrini": _futbol, "umay-hub": _umay, "campus-facility": _campus, "exam-gate": _exam}
 LOCK = ["..kkk..", ".k...k.", ".k...k.", "kkkkkkk", "kkk.kkk", "kkk.kkk", "kkkkkkk"]
 
 
@@ -246,7 +254,7 @@ def build(t, c):
     p.rect(IX - 1, IY - 1, IW + 2, IH + 2, K)
     x, room = 74, W - 74 - 7
     scale = 2 if font.width(c["title"], 2) <= room + 3 else 1
-    font.draw(p, c["title"], x, 9, t["ink"], scale, bold=scale == 1)
+    font.draw(p, c["title"], x, 10, t["ink"], scale, bold=scale == 1)
     p.rect(x, 27, 26, 2, a).rect(x + 28, 27, 3, 2, a).rect(x + 33, 27, 1, 2, a)
     if c["private"]:
         q = Px(font.width("private") + 13, 11)
