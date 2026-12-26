@@ -20,52 +20,55 @@ LEATHER = {"o": K, "d": "#15161e", "m": "#22242f", "l": "#363a4a", "h": "#5a6178
 SWEATER = "#101222"
 
 
-SKIN,LIT,SH,DK="#d99a76","#ecb592","#bd7c5c","#9c604a"
-HAIR,HAIR2,HAIR3,FADE="#181213","#33262a","#544044","#6a4c43"
-BEARD,BEARD2,STUB="#3a2620","#57382c","#8d5f4b"
+SKIN,LIT,SH,DK="#d99877","#ecb393","#bf7d5f","#995c47"
+BLUSH="#d58d70"
+HAIR,HAIR2,HAIR3,FADE="#15111a","#2b242d","#48404a","#5b4644"
+BEARD,BEARD2,MOUS,STUB="#38241f","#5d3b2c","#6b4534","#96664f"
 
 def head(shut=False, shades=False):
-    p=Px(33,37)
-    # ears
-    p.oval(4.6,21,2.2,3.4,SKIN).oval(28.4,21,2.2,3.4,SKIN)
-    p.line(4,20,4,22,SH).line(28,20,28,22,SH)
-    # round, full face
-    p.poly([(7,9),(26,9),(28,14),(28,25),(27,30),(23,34),(19,35),(14,35),(10,34),(6,30),(5,25),(5,14)],SKIN)
-    p.poly([(11,11),(20,11),(19,13),(12,13)],LIT)
-    p.oval(9,23,2.6,2,LIT).line(26,15,27,26,SH)
-    # short faded sides
-    p.poly([(5,10),(8,8),(7,17),(5,18)],FADE).poly([(28,10),(25,8),(26,17),(28,18)],FADE)
-    # thick top, swept up toward the right
-    p.poly([(5,13),(5,8),(8,5),(12,3),(18,1),(24,0),(29,2),(30,5),(28,7),(29,11),(28,13),
-            (26,9),(21,10),(16,9),(11,9),(8,10)],HAIR)
-    for a,b,c,d in ((9,7,17,3),(13,8,23,2),(19,8,27,3),(24,8,28,6)):
+    p=Px(35,40)
+    p.oval(5,21,2,3.4,SKIN).oval(30,21,2,3.4,SKIN)
+    p.line(4,19,4,23,SH).line(30,19,30,23,SH)
+    # broad face, full cheeks, high forehead
+    p.poly([(8,6),(27,6),(29,10),(30,17),(30,25),(29,30),(25,35),(21,37),(14,37),(10,35),(6,30),(5,25),(5,17),(6,10)],SKIN)
+    p.poly([(12,9),(22,9),(21,12),(13,12)],LIT)
+    p.line(28,15,28,25,SH).line(29,18,29,24,SH)
+    p.rect(8,23,4,1,BLUSH).rect(9,22,2,1,BLUSH).rect(24,23,4,1,BLUSH).rect(25,22,2,1,BLUSH)
+    # faded sides down to the ears
+    p.poly([(5,9),(8,8),(7,13),(7,18),(5,19)],FADE).poly([(30,9),(27,8),(28,13),(28,18),(30,19)],FADE)
+    # hair: swept up and back, the volume to one side, temples receding
+    p.poly([(5,13),(5,8),(7,5),(12,4),(17,2),(22,0),(28,0),(32,2),(34,6),(32,6),(32,12),(30,15),
+            (29,11),(27,9),(25,8),(21,9),(16,7),(11,7),(10,7),(7,9)],HAIR)
+    for a,b,c,d in ((11,6,17,3),(15,6,23,2),(20,6,28,3),(25,7,30,5),(8,6,11,4)):
         p.line(a,b,c,d,HAIR2)
-    p.line(15,4,22,1,HAIR3).line(21,6,26,3,HAIR3)
-    # heavy straight brows
-    p.poly([(7,16),(9,15),(14,16),(14,18),(8,17)],HAIR).poly([(26,16),(24,15),(19,16),(19,18),(25,17)],HAIR)
-    # eyes: relaxed lids, dark brown
-    for x in (9,19):
+    p.line(18,3,24,1,HAIR3).line(25,4,29,4,HAIR3)
+    # thick dark brows, straight, a little knit
+    p.rect(9,15,5,2,HAIR).rect(8,16,2,1,HAIR).rect(14,16,2,2,HAIR)
+    p.rect(21,15,5,2,HAIR).rect(25,16,2,1,HAIR).rect(19,16,2,2,HAIR)
+    p.rect(17,15,1,3,SH)
+    # heavy-lidded brown eyes
+    for x in (9,21):
         if shut:
-            p.rect(x,20,5,1,DK)
+            p.rect(x,19,5,1,DK)
         else:
-            p.rect(x,19,5,1,"#5a3528").rect(x,20,5,2,"#f3e9e0").rect(x+1,20,3,2,"#3a2016")
-            p.dot(x+1,20,"#e9d6c8").rect(x+1,22,3,1,SH)
-    # broad nose
-    p.line(16,19,16,23,LIT).line(18,20,18,23,SH)
-    p.rect(14,24,6,1,SKIN).dot(14,24,SH).dot(19,24,SH).rect(15,25,4,1,DK).dot(16,24,LIT)
-    # beard: thin high on the cheeks, dense at the chin
-    for y in range(23,28):
-        for x in list(range(5,5+(y-21)//1))+list(range(29-(y-21),29)):
-            if p.get(x,y) in (SKIN,SH,LIT) and (x+y)%2==0: p.dot(x,y,STUB)
-    p.poly([(5,25),(7,26),(10,29),(12,27),(21,27),(23,29),(26,26),(28,25),(28,29),(26,33),(22,36),(11,36),(7,33),(5,29)],BEARD)
-    p.poly([(11,27),(14,26),(19,26),(22,27),(22,29),(19,28),(14,28),(11,29)],BEARD)  # moustache
-    p.rect(13,29,7,1,"#a95f57").rect(14,30,5,1,"#c97d70")
-    for x,y in ((9,31),(12,33),(16,34),(20,33),(23,31),(14,32),(19,32),(17,32),(11,31),(21,31),(8,29),(24,29),(15,27),(18,27)):
+            p.rect(x,18,5,1,"#4a2a22").rect(x,19,5,1,"#efe2d8").rect(x+1,19,3,1,"#4b291a").dot(x+2,19,"#160c0a")
+            p.rect(x+1,20,3,1,SH)
+    # broad nose with a round tip
+    p.line(16,18,16,22,LIT).line(19,19,19,22,SH)
+    p.rect(15,22,6,3,SKIN).rect(16,22,3,2,LIT).rect(14,23,1,2,SH).rect(21,23,1,2,SH)
+    p.rect(15,25,6,1,DK).rect(17,25,2,1,SH)
+    # beard: clean upper cheeks, a slanted line from the ears to the moustache
+    p.poly([(5,22),(7,23),(8,27),(11,28),(13,27),(22,27),(24,28),(27,27),(28,23),(30,22),(30,28),(28,33),(24,38),(20,40),(15,40),(11,38),(7,33),(5,28)],BEARD)
+    for x,y in ((8,28),(9,29),(10,28),(25,28),(26,27),(24,29),(27,25),(7,26)):
+        p.dot(x,y,STUB)
+    p.poly([(12,28),(15,26),(17,27),(18,27),(20,26),(23,28),(24,31),(21,29),(14,29),(11,31)],MOUS)
+    p.rect(14,29,8,1,"#8e4c45").rect(14,30,8,1,"#cf8577").rect(15,31,6,1,"#b96d62")
+    for x,y in ((10,33),(13,34),(17,33),(22,34),(25,32),(15,36),(20,36),(18,38),(12,37),(23,37),(16,35),(19,34),(9,31),(26,30)):
         p.dot(x,y,BEARD2)
-    if shades:  # pushed up into the hair
-        for x in (9,19):
-            p.rect(x,6,6,3,"#11131b").dot(x+1,6,"#8fc4ee").dot(x+2,7,"#8fc4ee")
-        p.rect(15,7,4,1,"#11131b")
+    if shades:
+        for x in (10,20):
+            p.rect(x,5,6,3,"#11131b").dot(x+1,5,"#8fc4ee").dot(x+2,6,"#8fc4ee")
+        p.rect(16,6,4,1,"#11131b")
     return p.outline(K)
 
 
